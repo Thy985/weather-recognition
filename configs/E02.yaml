@@ -1,0 +1,44 @@
+# E02: EffNet-B0 2-stage (被 Full FT 取代)
+# 来源: experiments/experiment_database.md 第 23 行
+# Local F1: 0.9004
+
+experiment_id: E02
+recipe: ABL1
+backbone: efficientnet_b0
+status: negated
+description: EffNet-B0 2-stage (freeze→unfreeze),被 Full FT 取代
+
+training:
+  image_size: 224
+  num_epochs_phase1: 5
+  num_epochs_phase2: 13
+  batch_size: 32
+  optimizer: AdamW
+  learning_rate_phase1: 1.0e-3
+  learning_rate_phase2: 3.0e-4
+  weight_decay: 1.0e-4
+  scheduler: StepLR
+  scheduler_step_size: 7
+  scheduler_gamma: 0.1
+  label_smoothing: 0.1
+  ema_decay: 0.999
+  mixup_alpha: 0.0
+  cutmix_alpha: 0.0
+
+augmentation:
+  random_resized_crop: true
+  random_horizontal_flip: true
+  random_rotation: 15
+  color_jitter_brightness: 0.2
+  color_jitter_contrast: 0.2
+  color_jitter_saturation: 0.2
+  color_jitter_hue: 0.1
+
+noise:
+  enabled: false
+
+results:
+  local_f1: 0.9004
+  platform_f1: null
+  delta_vs_e03: -0.0055
+  notes: 2-stage 浪费 epoch,小数据集应选 Full FT。

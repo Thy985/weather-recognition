@@ -1,0 +1,235 @@
+% ============================================================
+% BibTeX References for Weather Classification Paper
+% 本项目相关引用：模型/方法/数据集
+% ============================================================
+
+% ---------- 基础模型 ----------
+
+@inproceedings{tan2019efficientnet,
+  title={EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks},
+  author={Tan, Mingxing and Le, Quoc V},
+  booktitle={International Conference on Machine Learning (ICML)},
+  year={2019}
+}
+
+@inproceedings{he2016resnet,
+  title={Deep Residual Learning for Image Recognition},
+  author={He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  booktitle={IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages={770--778},
+  year={2016}
+}
+
+@inproceedings{dosovitskiy2021vit,
+  title={An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale},
+  author={Dosovitskiy, Alexey and Beyer, Lucas and Kolesnikov, Alexander and others},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2021}
+}
+
+@inproceedings{radford2021clip,
+  title={Learning Transferable Visual Models From Natural Language Supervision},
+  author={Radford, Alec and Kim, Jong Wook and Hallacy, Chris and others},
+  booktitle={International Conference on Machine Learning (ICML)},
+  year={2021}
+}
+
+@inproceedings{liu2022convnext,
+  title={A ConvNet for the 2020s},
+  author={Liu, Zhuang and Mao, Hanzi and Wu, Chao-Yuan and Feichtenhofer, Christoph and Darrell, Trevor and Xie, Saining},
+  booktitle={IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages={11976--11986},
+  year={2022}
+}
+
+% ---------- 训练方法 ----------
+
+@inproceedings{loshchilov2019adamw,
+  title={Decoupled Weight Decay Regularization},
+  author={Loshchilov, Ilya and Hutter, Frank},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2019}
+}
+
+@inproceedings{szegedy2016rethinking,
+  title={Rethinking the Inception Architecture for Computer Vision},
+  author={Szegedy, Christian and Vanhoucke, Vincent and Ioffe, Sergey and Shlens, Jonathon and Wojna, Zbigniew},
+  booktitle={IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages={2818--2826},
+  year={2016},
+  note={Introduces Label Smoothing}
+}
+
+@inproceedings{zhang2018mixup,
+  title={mixup: Beyond Empirical Risk Minimization},
+  author={Zhang, Hongyi and Cisse, Moustapha and Dauphin, Yann N and Lopez-Paz, David},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2018}
+}
+
+@inproceedings{yun2019cutmix,
+  title={CutMix: Regularization Strategy to Train Strong Classifiers with Localizable Features},
+  author={Yun, Sangdoo and Han, Dongyoon and Oh, Seong Joon and Chun, Sanghyuk and Choe, Junsuk and Yoo, Youngjoon},
+  booktitle={IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages={6023--6032},
+  year={2019}
+}
+
+@inproceedings{izmailov2018swa,
+  title={Averaging Weights Leads to Wider Optima and Better Generalization},
+  author={Izmailov, Pavel and Podoprikhin, Dmitry and Garipov, Timur and Vetrov, Dmitry and Wilson, Andrew Gordon},
+  booktitle={Conference on Uncertainty in Artificial Intelligence (UAI)},
+  year={2018}
+}
+
+% ---------- 正则化 / 数据增强 ----------
+
+@article{shorten2019survey,
+  title={A Survey on Image Data Augmentation for Deep Learning},
+  author={Shorten, Connor and Khoshgoftaar, Taghi M},
+  journal={Journal of Big Data},
+  volume={6},
+  number={1},
+  pages={1--48},
+  year={2019}
+}
+
+@inproceedings{karras2019stylegan,
+  title={A Style-Based Generator Architecture for Generative Adversarial Networks},
+  author={Karras, Tero and Laine, Samuli and Aila, Timo},
+  booktitle={IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages={4401--4410},
+  year={2019},
+  note={Source of common data augmentation policies}
+}
+
+% ---------- 评估指标 ----------
+
+@article{sokolova2009systematic,
+  title={A Systematic Analysis of Performance Measures for Classification Tasks},
+  author={Sokolova, Marina and Lapalme, Guy},
+  journal={Information Processing and Management},
+  volume={45},
+  number={4},
+  pages={427--437},
+  year={2009},
+  note={Macro F1 analysis}
+}
+
+% ---------- 集成方法 ----------
+
+@article{dietterich2000ensemble,
+  title={Ensemble Methods in Machine Learning},
+  author={Dietterich, Thomas G},
+  journal={International Workshop on Multiple Classifier Systems},
+  pages={1--15},
+  year={2000}
+}
+
+@inproceedings{hansen1990neural,
+  title={Neural Network Ensembles},
+  author={Hansen, Lars Kai and Salamon, Peter},
+  booktitle={IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume={12},
+  number={10},
+  pages={993--1001},
+  year={1990}
+}
+
+% ---------- 域适应 / 分布偏移 ----------
+
+@inproceedings{goodfellow2013empirical,
+  title={An Empirical Investigation of Catastrophic Forgetting in Gradient-Based Neural Networks},
+  author={Goodfellow, Ian J and Mirza, Mehdi and Xiao, Da and others},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2014},
+  note={Source of distribution shift concept in deep learning}
+}
+
+@inproceedings{ganin2016domain,
+  title={Domain-Adversarial Training of Neural Networks},
+  author={Ganin, Yaroslav and Ustinova, Evgeniya and Ajakan, Hana and Germain, Pascal and Larochelle, Hugo and Laviolette, Francois and others},
+  booktitle={Journal of Machine Learning Research},
+  volume={17},
+  number={59},
+  pages={1--35},
+  year={2016}
+}
+
+% ---------- 天气数据集 (相关工作) ----------
+
+@article{weather_net,
+  title={WeatherNet: Recognising Weather and Visual Conditions from Street-Level Images Using Deep Residual Learning},
+  author={Chu, Wei-Ta and Zheng, Xiang-Yu and Ding, Ding-Shiuh},
+  journal={Semantic Web},
+  year={2020}
+}
+
+% ---------- TTA (Test-Time Augmentation) ----------
+
+@inproceedings{shanmugam2020better,
+  title={A Better Baseline for Test-Time Adaptation},
+  author={Shanmugam, Divya and Blalock, Davis and Balakrishnan, Guha and Guttag, John},
+  booktitle={IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops},
+  pages={4243--4247},
+  year={2020}
+}
+
+% ---------- 重要概念 ----------
+
+@book{goodfellow2016deep,
+  title={Deep Learning},
+  author={Goodfellow, Ian and Bengio, Yoshua and Courville, Aaron},
+  year={2016},
+  publisher={MIT Press}
+}
+
+% ---------- 自监督 / 半监督 ----------
+
+@article{xie2020self,
+  title={Self-Training with Noisy Student Improves ImageNet Classification},
+  author={Xie, Qizhe and Luong, Minh-Thang and Hovy, Eduard and Le, Quoc V},
+  journal={IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages={10687--10698},
+  year={2020}
+}
+
+% ---------- 学习率调度 ----------
+
+@inproceedings{loshchilov2017cosine,
+  title={SGDR: Stochastic Gradient Descent with Warm Restarts},
+  author={Loshchilov, Ilya and Hutter, Frank},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2017}
+}
+
+% ---------- 模型 EMA ----------
+
+@article{polyak1992acceleration,
+  title={Acceleration of Stochastic Approximation by Averaging},
+  author={Polyak, Boris T and Juditsky, Anatoli B},
+  journal={SIAM Journal on Control and Optimization},
+  volume={30},
+  number={4},
+  pages={838--855},
+  year={1992}
+}
+
+% ---------- 本项目关键洞察来源 ----------
+
+@misc{weathermlp2024,
+  title={Weather Image Classification Challenge},
+  year={2024},
+  note={Internal competition dataset, 4993 images, 4 classes}
+}
+
+% ---------- 验证集小样本问题 ----------
+
+@article{shahinfar2019image,
+  title={Image Classification with Small Training Sets},
+  author={Shahinfar, Sahar and Meek, David and Falzon, Greg},
+  journal={Ecological Informatics},
+  volume={52},
+  pages={60--68},
+  year={2019}
+}

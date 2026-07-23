@@ -1,0 +1,48 @@
+# N4: EffNet + Gaussian Noise (Local 冠军,Plat 未测)
+# 来源: experiments/experiment_database.md 第 36 行
+# Local F1: 0.9350 (Local 最高)
+
+experiment_id: N4
+recipe: F1+gaussian
+backbone: efficientnet_b0
+status: not-submitted
+description: F1 配方 + Gaussian Noise (sigma 0~30),Local 最高的 noise
+
+training:
+  image_size: 224
+  num_epochs_phase1: 0
+  num_epochs_phase2: 18
+  batch_size: 32
+  optimizer: AdamW
+  learning_rate: 3.0e-4
+  weight_decay: 1.0e-4
+  scheduler: StepLR
+  scheduler_step_size: 7
+  scheduler_gamma: 0.1
+  label_smoothing: 0.1
+  ema_decay: 0.999
+  mixup_alpha: 0.0
+  cutmix_alpha: 0.0
+
+augmentation:
+  random_resized_crop: true
+  random_horizontal_flip: true
+  random_rotation: 15
+  color_jitter_brightness: 0.2
+  color_jitter_contrast: 0.2
+  color_jitter_saturation: 0.2
+  color_jitter_hue: 0.1
+
+noise:
+  enabled: true
+  enabled_types: [gaussian]
+  gaussian_std_range: [0, 30]
+  probability: 0.4
+
+results:
+  local_f1: 0.9350
+  platform_f1: null
+  delta_vs_f1_local: +0.0021
+  notes: |
+    关键警告: Local 最高但从未上平台。不能因 Local + 就推断 Plat 也会 +。
+    之前混淆的 "Motion Blur 0.8806 Plat 灾难" 是 N4 命名错位的幻觉。

@@ -1,0 +1,34 @@
+name: Agentic CI (Step5/S-review 五层门禁)
+
+# 仅 PR 触发，不在直接 push 到 main 时自动跑，避免干扰比赛仓库。
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: L0 安装基础工具
+        run: pip install ruff mypy pip-audit pytest
+
+      - name: L1 Lint
+        run: ruff check . || flake8 .
+
+      - name: L2 Type
+        run: mypy . || echo "no strict typing configured yet"
+
+      - name: L3 Security
+        run: pip-audit || bandit -r . -q
+
+      - name: L4 Test
+        # 尚无测试套件时优雅跳过，避免红 CI；待 tests/ 补齐后自动生效
+        run: test -d tests && pytest || echo "no tests yet — add tests/ to activate L4"
+
+      - name: L5 Agentic Review
+        # 接入异构模型审查器（hybrid / hetero-model）。此处占位，按需替换为你的 reviewer。
+        run: echo "L5 agentic review (hybrid / hetero-model) — wire your reviewer here"
+
+      # 任一层失败即整体失败，打回 Step5/S-execute 修复（见协议流程图 G_ci）

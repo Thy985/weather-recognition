@@ -1,0 +1,41 @@
+# ensemble: F1 + RN50 (PLATFORM CHAMPION)
+# 来源: experiments/experiment_database.md 第 76 行
+# Plat F1: 0.9137 🏆
+
+experiment_id: ENS1
+recipe: F1+RN50_0.7_0.3
+status: production-champion
+description: F1 (EffNet-B0) + RN50 (ResNet50 ABL0) logit 加权平均 + h-flip TTA
+
+models:
+  - id: F1
+    backbone: efficientnet_b0
+    weight: 0.7
+    weights_path: models/best_efficientnet_b0_weather_F1.pth
+    training_recipe: F1
+    notes: 单模型冠军,Noise OFF
+
+  - id: RN50
+    backbone: resnet50
+    weight: 0.3
+    weights_path: models/best_resnet50_weather.pth
+    training_recipe: ABL0
+    notes: 故意用 ABL0 旧配方,制造"系统性差异"
+
+ensemble_method: weighted_logit_average
+tta: horizontal_flip
+
+results:
+  local_f1: 0.9341
+  platform_f1: 0.9137
+  delta_vs_f1_local: +0.0012
+  delta_vs_f1_plat: +0.0060
+
+ablation_evidence:
+  partner_sweep:
+    - partner: RN50, plat: 0.9137
+    - partner: RN18, plat: 0.8956
+    - partner: CLIP_LP, plat: null
+  weight_sweep:
+    - weights: [0.7, 0.3], plat: 0.9137
+    - weights: [0.75, 0.25], plat: 0.9126

@@ -1,0 +1,17 @@
+# Error Analysis Summary
+model: D:\Projects\weather\天气识别\models\best_resnet50_weather.pth
+N total: 499  errors: 52  acc: 0.8958
+avg error confidence:   0.6624
+avg correct confidence: 0.8651
+
+## Confusion pairs (sorted by count, descending)
+   sunny -> cloudy :  17  (avg conf 0.699)
+  cloudy -> sunny  :   9  (avg conf 0.711)
+   rainy -> cloudy :   8  (avg conf 0.704)
+  cloudy -> rainy  :   8  (avg conf 0.588)
+   snowy -> cloudy :   4  (avg conf 0.562)
+   snowy -> sunny  :   2  (avg conf 0.570)
+  cloudy -> snowy  :   1  (avg conf 0.828)
+   rainy -> sunny  :   1  (avg conf 0.478)
+   snowy -> rainy  :   1  (avg conf 0.539)
+   sunny -> snowy  :   1  (avg conf 0.592)

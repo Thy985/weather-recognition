@@ -1,0 +1,44 @@
+# F2: EffNet @ IMAGE_SIZE=256 (失败)
+# 来源: experiments/experiment_database.md 第 54 行
+# Plat F1: 0.8891 (Local 0.9366)
+
+experiment_id: F2
+recipe: F2-failed
+backbone: efficientnet_b0
+status: negated
+description: IMAGE_SIZE=256 失败实验,Local 高 Plat 崩盘
+
+training:
+  image_size: 256
+  num_epochs_phase1: 0
+  num_epochs_phase2: 18
+  batch_size: 32
+  optimizer: AdamW
+  learning_rate: 3.0e-4
+  weight_decay: 1.0e-4
+  scheduler: StepLR
+  scheduler_step_size: 7
+  scheduler_gamma: 0.1
+  label_smoothing: 0.1
+  ema_decay: 0.999
+  mixup_alpha: 0.0
+  cutmix_alpha: 0.0
+
+augmentation:
+  random_resized_crop: true
+  random_horizontal_flip: true
+  random_rotation: 15
+  color_jitter_brightness: 0.2
+  color_jitter_contrast: 0.2
+  color_jitter_saturation: 0.2
+  color_jitter_hue: 0.1
+
+noise:
+  enabled: false
+
+results:
+  local_f1: 0.9366
+  platform_f1: 0.8891
+  delta_vs_f1_local: +0.0037
+  delta_vs_f1_plat: -0.0186
+  notes: 典型 Local Plateau 误导案例。IMAGE_SIZE=224 是平台最优点。

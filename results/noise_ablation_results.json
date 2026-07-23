@@ -1,0 +1,51 @@
+{
+  "f1_baseline": 0.9329,
+  "experiments": [
+    {
+      "exp": "N1_jpeg",
+      "types": [
+        "jpeg"
+      ],
+      "f1": 0.9307,
+      "elapsed_sec": 1256.733095407486,
+      "status": "OK"
+    },
+    {
+      "exp": "N2_motion_blur",
+      "types": [
+        "motion_blur"
+      ],
+      "f1": 0.9316,
+      "elapsed_sec": 1365.7344875335693,
+      "status": "OK"
+    },
+    {
+      "exp": "N3_gaussian_blur",
+      "types": [
+        "blur"
+      ],
+      "f1": 0.9292,
+      "elapsed_sec": 1273.4819059371948,
+      "status": "OK"
+    },
+    {
+      "exp": "N4_gaussian",
+      "types": [
+        "gaussian"
+      ],
+      "f1": 0.935,
+      "elapsed_sec": 1025.2965819835663,
+      "status": "OK"
+    },
+    {
+      "exp": "N5_salt_pepper",
+      "types": [
+        "salt_pepper"
+      ],
+      "f1": 0.9339,
+      "elapsed_sec": 6381.967596769333,
+      "status": "OK"
+    }
+  ],
+  "total_elapsed_sec": 11303.338554859161
+}

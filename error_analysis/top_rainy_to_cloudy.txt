@@ -1,0 +1,11 @@
+# rainy -> cloudy  Top-8 high-confidence errors
+# model predicted 'cloudy' for true 'rainy' images
+
+  1. conf=0.9012  D:\Projects\weather\天气识别\train\train\rainy\rainy_00404.jpg
+  2. conf=0.8383  D:\Projects\weather\天气识别\train\train\rainy\rainy_00002.jpg
+  3. conf=0.7568  D:\Projects\weather\天气识别\train\train\rainy\rainy_00172.jpg
+  4. conf=0.6948  D:\Projects\weather\天气识别\train\train\rainy\rainy_00003.jpg
+  5. conf=0.6762  D:\Projects\weather\天气识别\train\train\rainy\rainy_00325.jpg
+  6. conf=0.6747  D:\Projects\weather\天气识别\train\train\rainy\rainy_00021.jpg
+  7. conf=0.5828  D:\Projects\weather\天气识别\train\train\rainy\rainy_00275.jpg
+  8. conf=0.5078  D:\Projects\weather\天气识别\train\train\rainy\rainy_00197.jpg

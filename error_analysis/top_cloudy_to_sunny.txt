@@ -1,0 +1,12 @@
+# cloudy -> sunny  Top-9 high-confidence errors
+# model predicted 'sunny' for true 'cloudy' images
+
+  1. conf=0.8980  D:\Projects\weather\天气识别\train\train\cloudy\cloudy_01059.jpg
+  2. conf=0.8518  D:\Projects\weather\天气识别\train\train\cloudy\cloudy_00089.jpg
+  3. conf=0.8386  D:\Projects\weather\天气识别\train\train\cloudy\cloudy_00134.jpg
+  4. conf=0.7858  D:\Projects\weather\天气识别\train\train\cloudy\cloudy_00054.jpg
+  5. conf=0.6663  D:\Projects\weather\天气识别\train\train\cloudy\cloudy_00227.jpg
+  6. conf=0.6266  D:\Projects\weather\天气识别\train\train\cloudy\cloudy_00072.jpg
+  7. conf=0.5915  D:\Projects\weather\天气识别\train\train\cloudy\cloudy_01373.jpg
+  8. conf=0.5834  D:\Projects\weather\天气识别\train\train\cloudy\cloudy_00346.jpg
+  9. conf=0.5530  D:\Projects\weather\天气识别\train\train\cloudy\cloudy_00164.jpg

@@ -1,0 +1,56 @@
+[Oracle] Loading val set (SEED=42, VAL_RATIO=0.10)...
+  val size: 499
+
+[Oracle] Predicting each model...
+  F1_EffNet      ... F1=0.9329  correct=464/499
+  N4_EffNet      ... F1=0.9350  correct=467/499
+  E03_EffNet     ... F1=0.9059  correct=460/499
+  ResNet50       ... F1=0.8910  correct=456/499
+  CLIP_LP        ... WARNING:root:No pretrained weights loaded for model 'ViT-B-16'. Model initialized randomly.
+F1=0.9097  correct=449/499
+
+[Oracle] Per-model F1:
+  F1_EffNet       F1=0.9329  correct=464/499
+  N4_EffNet       F1=0.9350  correct=467/499
+  E03_EffNet      F1=0.9059  correct=460/499
+  ResNet50        F1=0.8910  correct=456/499
+  CLIP_LP         F1=0.9097  correct=449/499
+
+[Oracle] Pairwise agreement (diagonal=1.0):
+                   F1_Eff  N4_Eff  E03_Ef  ResNet  CLIP_L
+  F1_EffNet         1.000   0.960   0.938   0.926   0.882
+  N4_EffNet         0.960   1.000   0.950   0.938   0.884
+  E03_EffNet        0.938   0.950   1.000   0.946   0.882
+  ResNet50          0.926   0.938   0.946   1.000   0.864
+  CLIP_LP           0.882   0.884   0.882   0.864   1.000
+
+[Oracle] Oracle F1 (upper bound):
+  Oracle F1 = 0.9916
+  Oracle correct: 492/499  (98.6%)
+  Any correct:   492/499  (98.6%)
+  All wrong:     7/499  (1.4%) <-- Ensemble ¾È²»»ØÀ´
+
+[Oracle] Per-class breakdown:
+  cloudy      total=207  any_correct=203  all_wrong=4
+  rainy       total=45  any_correct=45  all_wrong=0
+  snowy       total=39  any_correct=39  all_wrong=0
+  sunny       total=208  any_correct=205  all_wrong=3
+
+[Oracle] First 30 all-wrong samples:
+  [ 149] true=sunny     F1_E=cloudy N4_E=cloudy E03_=cloudy ResN=cloudy CLIP=cloudy
+  [ 197] true=sunny     F1_E=cloudy N4_E=cloudy E03_=cloudy ResN=cloudy CLIP=cloudy
+  [ 217] true=cloudy    F1_E=sunny N4_E=sunny E03_=sunny ResN=sunny CLIP=sunny
+  [ 277] true=cloudy    F1_E=sunny N4_E=sunny E03_=sunny ResN=sunny CLIP=sunny
+  [ 308] true=cloudy    F1_E=sunny N4_E=sunny E03_=sunny ResN=sunny CLIP=sunny
+  [ 420] true=cloudy    F1_E=sunny N4_E=sunny E03_=sunny ResN=sunny CLIP=sunny
+  [ 455] true=sunny     F1_E=cloudy N4_E=cloudy E03_=cloudy ResN=cloudy CLIP=cloudy
+
+[Oracle] Logit Average + Weighted Ensemble (F1 + CLIP):
+  50:50 (Eff 0.5 / CLIP 0.5)  F1=0.9315  correct=459/499
+  70:30 (Eff 0.7 / CLIP 0.3)  F1=0.9360  correct=467/499
+  30:70 (Eff 0.3 / CLIP 0.7)  F1=0.9218  correct=454/499
+  80:20 (Eff 0.8 / CLIP 0.2)  F1=0.9322  correct=465/499
+  20:80 (Eff 0.2 / CLIP 0.8)  F1=0.9144  correct=451/499
+
+[Oracle] Saved ¡ú results\oracle_ensemble_analysis.json
+[Oracle] Plot ¡ú results\oracle_ensemble_analysis.png

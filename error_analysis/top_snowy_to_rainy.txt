@@ -1,0 +1,4 @@
+# snowy -> rainy  Top-1 high-confidence errors
+# model predicted 'rainy' for true 'snowy' images
+
+  1. conf=0.5392  D:\Projects\weather\天气识别\train\train\snowy\snowy_00184.jpg

@@ -1,0 +1,50 @@
+# F1: PLATFORM 单模型冠军
+# 来源: experiments/experiment_database.md 第 25 行
+# Plat F1: 0.9077 / Local F1: 0.9329
+# 当前生产配方
+
+experiment_id: F1
+recipe: F1
+backbone: efficientnet_b0
+status: production
+description: EffNet-B0 + Full FT + EMA + LS + Noise OFF (单模型冠军)
+
+training:
+  image_size: 224
+  num_epochs_phase1: 0
+  num_epochs_phase2: 18
+  batch_size: 32
+  optimizer: AdamW
+  learning_rate: 3.0e-4
+  weight_decay: 1.0e-4
+  scheduler: StepLR
+  scheduler_step_size: 7
+  scheduler_gamma: 0.1
+  label_smoothing: 0.1
+  ema_decay: 0.999
+  ema_eval: true
+  mixup_alpha: 0.0
+  cutmix_alpha: 0.0
+
+augmentation:
+  random_resized_crop: true
+  random_horizontal_flip: true
+  random_rotation: 15
+  color_jitter_brightness: 0.2
+  color_jitter_contrast: 0.2
+  color_jitter_saturation: 0.2
+  color_jitter_hue: 0.1
+
+noise:
+  enabled: false
+  enabled_types: []
+
+normalization:
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+results:
+  local_f1: 0.9329
+  platform_f1: 0.9077
+  delta_vs_e03: +0.0270
+  notes: E03 + Noise OFF 直接跳 +0.027 Local。集成 RN50 (0.7/0.3) → Plat 0.9137。

@@ -1,0 +1,32 @@
+[Sweep] Loading val set (SEED=42, 10%)...
+  val size: 499
+
+[Sweep] Loading F1 (EffNet-B0)...
+[Sweep] Predicting F1...
+[Sweep] Loading ResNet50...
+[Sweep] Predicting ResNet50...
+
+[Sweep] Single model F1:
+  F1 alone:       0.9329
+  ResNet50 alone: 0.8910
+
+[Sweep] Logit average weight sweep (focus around 0.7):
+   w_f1   w_rn       F1  n_correct  note
+   0.50   0.50   0.9206  464/499    
+   0.55   0.45   0.9170  461/499    
+   0.60   0.40   0.9189  461/499    
+   0.65   0.35   0.9225  462/499    
+   0.70   0.30   0.9301  464/499      <- current platform submission (0.9137)
+   0.75   0.25   0.9341  465/499    
+   0.80   0.20   0.9341  465/499    
+   0.85   0.15   0.9341  465/499    
+   0.90   0.10   0.9341  465/499    
+   0.95   0.05   0.9329  464/499    
+   1.00   0.00   0.9329  464/499    
+
+[Sweep] Top 3 weights (by local F1):
+  w_f1=0.75, w_rn=0.25  -> local F1=0.9341, correct=465/499
+  w_f1=0.80, w_rn=0.20  -> local F1=0.9341, correct=465/499
+  w_f1=0.85, w_rn=0.15  -> local F1=0.9341, correct=465/499
+
+[Sweep] Done.

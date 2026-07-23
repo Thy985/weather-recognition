@@ -1,0 +1,20 @@
+# sunny -> cloudy  Top-17 high-confidence errors
+# model predicted 'cloudy' for true 'sunny' images
+
+  1. conf=0.9646  D:\Projects\weather\天气识别\train\train\sunny\sunny_01585.jpg
+  2. conf=0.9002  D:\Projects\weather\天气识别\train\train\sunny\sunny_00055.jpg
+  3. conf=0.8992  D:\Projects\weather\天气识别\train\train\sunny\sunny_00118.jpg
+  4. conf=0.8715  D:\Projects\weather\天气识别\train\train\sunny\sunny_01780.jpg
+  5. conf=0.8555  D:\Projects\weather\天气识别\train\train\sunny\sunny_00943.jpg
+  6. conf=0.8074  D:\Projects\weather\天气识别\train\train\sunny\sunny_00859.jpg
+  7. conf=0.7925  D:\Projects\weather\天气识别\train\train\sunny\sunny_01705.jpg
+  8. conf=0.7843  D:\Projects\weather\天气识别\train\train\sunny\sunny_00163.jpg
+  9. conf=0.7407  D:\Projects\weather\天气识别\train\train\sunny\sunny_00720.jpg
+ 10. conf=0.7019  D:\Projects\weather\天气识别\train\train\sunny\sunny_01386.jpg
+ 11. conf=0.5859  D:\Projects\weather\天气识别\train\train\sunny\sunny_00489.jpg
+ 12. conf=0.5627  D:\Projects\weather\天气识别\train\train\sunny\sunny_01445.jpg
+ 13. conf=0.5493  D:\Projects\weather\天气识别\train\train\sunny\sunny_00364.jpg
+ 14. conf=0.5300  D:\Projects\weather\天气识别\train\train\sunny\sunny_00020.jpg
+ 15. conf=0.5022  D:\Projects\weather\天气识别\train\train\sunny\sunny_00135.jpg
+ 16. conf=0.4749  D:\Projects\weather\天气识别\train\train\sunny\sunny_00419.jpg
+ 17. conf=0.3630  D:\Projects\weather\天气识别\train\train\sunny\sunny_00024.jpg

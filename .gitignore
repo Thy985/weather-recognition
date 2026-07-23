@@ -1,0 +1,69 @@
+# ===================== Python / ML 通用 =====================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# ===================== 模型权重 / 训练产物（不应提交）=====================
+# 全局排除各类模型与检查点文件
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.h5
+*.hdf5
+*.bin
+*.safetensors
+*.weights
+*.npz
+
+# TensorBoard 事件文件
+events.*
+*.tfevents*
+
+# 大型权重目录（含 2.0GB 模型）
+models/
+
+# 训练相关大文件目录（单 82MB 二进制检查点）
+train/
+
+# results/ 中的模型与事件类产物（保留其中的分析 png/json/log）
+results/*.pth
+results/*.pt
+results/*.ckpt
+results/*.onnx
+results/events.*
+results/*.tfevents*
+results/tb_results
+
+# 运行时日志目录
+logs/
+
+# ===================== 密钥 / 本地配置（不应提交）=====================
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# ===================== 系统 / IDE =====================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ===================== 数据集（如后续挂载进本目录）=====================
+data/
+datasets/
+raw/
+*.zip
+*.tar.gz
+*.tar

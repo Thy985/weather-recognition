@@ -1,0 +1,41 @@
+# E01: ResNet50 Baseline
+# 来源: experiments/experiment_database.md 第 22 行
+# Plat F1: 0.8907 (Local 0.9017)
+
+experiment_id: E01
+recipe: ABL0
+backbone: resnet50
+status: baseline
+description: ResNet50 基线,ABL0 配方
+
+training:
+  image_size: 224
+  num_epochs: 18
+  batch_size: 32
+  optimizer: AdamW
+  learning_rate: 3.0e-4
+  weight_decay: 1.0e-4
+  scheduler: StepLR
+  scheduler_step_size: 7
+  scheduler_gamma: 0.1
+  label_smoothing: 0.0
+  ema_decay: 0.0
+  mixup_alpha: 0.0
+  cutmix_alpha: 0.0
+
+augmentation:
+  random_resized_crop: true
+  random_horizontal_flip: true
+  random_rotation: 15
+  color_jitter_brightness: 0.2
+  color_jitter_contrast: 0.2
+  color_jitter_saturation: 0.2
+  color_jitter_hue: 0.1
+
+noise:
+  enabled: false
+
+results:
+  local_f1: 0.9017
+  platform_f1: 0.8907
+  notes: ABL0 配方后来作为"集成伙伴"复用 (架构多样性)。

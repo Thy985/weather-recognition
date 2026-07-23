@@ -1,0 +1,5 @@
+# snowy -> sunny  Top-2 high-confidence errors
+# model predicted 'sunny' for true 'snowy' images
+
+  1. conf=0.5954  D:\Projects\weather\天气识别\train\train\snowy\snowy_00350.jpg
+  2. conf=0.5437  D:\Projects\weather\天气识别\train\train\snowy\snowy_00011.jpg
