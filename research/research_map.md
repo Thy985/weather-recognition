@@ -104,6 +104,6 @@ Candidate Selection = Individual Accuracy × Prediction Diversity × Error Compl
 
 1. ~~用现有 json 显式计算集成互补性指标~~ ✅ 已完成（2026-08-26）→ `experiments/ensemble_complementarity.md`，L3 升级为有度量观察；
 2. N4 平台提交（人工，30 min）→ 关闭 L1 最大悬案；
-3. ~~git init + 初始提交~~ ✅ 已完成（2026-08-26）→ 血缘锚点见 evidence_ledger §D2；
+3. ~~git init + 初始提交~~ ✅ 已完成（2026-08-26）——实际发现仓库已存在（初始提交 7f34dfb），本轮补交冻结快照 `e6f5332` 并打 tag `freeze-2026-08-26`；血缘锚点与 D2 修正确认录 evidence_ledger §D2；
 4. paper 各节数字逐一对表 ledger（尤其 §4.4 集成表的 Local 口径）；
 5. （新增）未来实验强制 dump 每样本预测 `results/preds_<EXP_ID>.json`，关闭互补性分析的数据债。

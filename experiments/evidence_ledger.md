@@ -84,7 +84,7 @@
 | # | 断点 | 后果 | 处置建议 |
 | - | ---- | ---- | -------- |
 | D1 | **固定文件名覆盖链**：每次训练把 checkpoint 写到同一 `models/best_efficientnet_b0_weather.pth` + `training_history.json`，后跑覆盖先跑 | 多数早期实验（E01/E02/原始 RN50 等）的训练态产物已不可追溯；存活的只有手工改名副本（F1_backup/N 系列/E03/E04_FAILED 等） | 不可逆；从现在起新训练输出带实验 ID 的文件名 |
-| D2 | **无 git 仓库**（根目录有 .gitignore 但无 .git） | 血缘链断在最末端 code commit 层，无法回答"哪个 commit 产出哪个数字" | 建议 `git init` + 初始提交，此后每次实验一 commit |
+| D2 | ~~无 git 仓库~~ **【2026-08-26 二次审计修正】**：仓库实际存在（remote=Thy985/weather-recognition，先前误报因目录盘点未显示隐藏项——本条本身即"未验证就下结论"的实例，留档自警）。真实状况：仅 1 个初始提交，**全部历史实验早于 git 历史**，故 commit 层血缘对历史实验仍断裂 | 历史数字无法定位到代码版本；向前血缘已通 | 冻结锚点已建立：`freeze(evidence)` 提交 `e6f5332391766bae507dc0f0165c0d17378f16b0`（tag `freeze-2026-08-26`）；此后每次实验一 commit；如需推送远端由项目所有者执行 |
 | D3 | Plat 分数无回执 | OBSERVED 类无法二次核验 | 补救：把每次提交的平台结果页截图/文本存 `results/platform_receipts/` |
 | D4 | A/F 系列无独立 yaml | 训练配置靠日志+事后重建 | 冻结期不再重训则接受现状；重训必须先落 config |
 | D5 | 时间信息缺失 | 所有日期永久未知（已封存） | 接受；论文用相对顺序（timeline Day 序） |
