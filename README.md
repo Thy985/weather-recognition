@@ -126,3 +126,10 @@ The competition dataset is **not included**; verify the platform's data-license 
 Model weights are distributed separately (see [`models/README.md`](models/README.md)).
 
 Paper status: **manuscript in preparation** ([`paper/outline.md`](paper/outline.md)).
+
+## 🤗 Hugging Face
+
+The published model (with the same two checkpoints documented in `models/README.md`):
+**https://huggingface.co/Thy985/weather-recognition** — MIT, PyTorch, image-classification.
+Reproducibility verified end-to-end: `hf_hub_download` → `load_weather_checkpoint` → ensemble
+inference → 4-class output (see `hf-publish/e2e/step5_chain_proof.py` for the proof script).
