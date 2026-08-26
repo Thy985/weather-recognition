@@ -41,7 +41,7 @@
 3. **平台可用性 > 性能** 是首要原则
 4. **依赖审计前置**:任何第三方模型库必须先 `pip install` 验证 + 平台镜像清单确认
 
-详细档案: [negative_science/cases/clip_undeployable.md](../negative_science/cases/clip_undeployable.md)
+详细档案: [experiments/negative_results/clip_undeployable.md](../experiments/negative_results/clip_undeployable.md)
 
 ## 可复用的"平台约束检查清单"
 

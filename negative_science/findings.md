@@ -6,14 +6,14 @@
 
 | ID | 类型 | Local F1 | Plat F1 | Plat 代价 | 详细档案 |
 | -- | ---- | -------- | ------- | --------- | -------- |
-| F2 | 分辨率 | 0.9366 | 0.8891 | **-0.0186** vs F1 | [cases/image_size_256.md](cases/image_size_256.md) |
-| ENS2 | 集成权重 | 0.9341 | 0.9126 | -0.0011 vs ENS1 | [cases/weight_75_25.md](cases/weight_75_25.md) |
-| ENS3 | 集成伙伴 | 0.9341 | 0.8956 | **-0.0181** vs ENS1 | [cases/rn18_replacement.md](cases/rn18_replacement.md) |
-| CLIP-FT | 部署 | 0.9321 | ❌ | 全部 0 | [cases/clip_undeployable.md](cases/clip_undeployable.md) |
-| CLIP-LP | 部署 | 0.9296 | ❌ | 全部 0 | [cases/clip_undeployable.md](cases/clip_undeployable.md) |
-| Mixup | 训练 | — | (未上) | val_acc>train_acc 异常 | [cases/mixup.md](cases/mixup.md) |
-| WRS | 采样 | — | (未上) | precision 暴跌 | [cases/weighted_random_sampler.md](cases/weighted_random_sampler.md) |
-| NoiseCombo | 增强 | — | (未跑) | 5 种全开 | [cases/noise_composite.md](cases/noise_composite.md) |
+| F2 | 分辨率 | 0.9366 | 0.8891 | **-0.0186** vs F1 | [experiments/negative_results/image_size_256.md](../experiments/negative_results/image_size_256.md) |
+| ENS2 | 集成权重 | 0.9341 | 0.9126 | -0.0011 vs ENS1 | [experiments/negative_results/weight_75_25.md](../experiments/negative_results/weight_75_25.md) |
+| ENS3 | 集成伙伴 | 0.9341 | 0.8956 | **-0.0181** vs ENS1 | [experiments/negative_results/rn18_replacement.md](../experiments/negative_results/rn18_replacement.md) |
+| CLIP-FT | 部署 | 0.9321 | ❌ | 全部 0 | [experiments/negative_results/clip_undeployable.md](../experiments/negative_results/clip_undeployable.md) |
+| CLIP-LP | 部署 | 0.9296 | ❌ | 全部 0 | [experiments/negative_results/clip_undeployable.md](../experiments/negative_results/clip_undeployable.md) |
+| Mixup | 训练 | — | (未上) | val_acc>train_acc 异常 | [experiments/negative_results/mixup.md](../experiments/negative_results/mixup.md) |
+| WRS | 采样 | — | (未上) | precision 暴跌 | [experiments/negative_results/weighted_random_sampler.md](../experiments/negative_results/weighted_random_sampler.md) |
+| NoiseCombo | 增强 | — | (未跑) | 5 种全开 | [experiments/negative_results/noise_composite.md](../experiments/negative_results/noise_composite.md) |
 
 ## 失败模式分类
 
@@ -85,4 +85,4 @@
 
 - `index.md` — 一句话定位表
 - `findings.md` — 本文件 (失败模式分类 + 反向结论)
-- `cases/` — 7 个详细档案 (按实验 ID)
+- **详细档案单一事实源：`experiments/negative_results/`** —— 原 `cases/` 下 7 个副本已于 2026-08-26 去重（SHA256 校验一致），仅留跳转桩（见 `research/retrospective.md` Part 5）

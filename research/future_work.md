@@ -30,6 +30,17 @@
 
 ### F2. N4 (gaussian noise) 上平台验证
 
+> **状态（2026-08-26）**：⏳ 待人工执行 —— 平台提交需要账号登录，Agent 无法代办。准备工作已就绪：
+> - 权重在位：`models/best_efficientnet_b0_weather_N4_gaussian.pth`（备份：`results/model_sample_N4_gaussian_backup.pth`）
+> - 配置在位：`configs/N4_gaussian.yaml`（Local 0.9350，Plat 未测）
+>
+> **操作要点（务必恢复现场，勿覆盖冠军权重）**：
+> 1. 备份 `results/model_sample.pth` → `model_sample_F1_champion.pth.bak`
+> 2. `cp models/best_efficientnet_b0_weather_N4_gaussian.pth results/model_sample.pth`
+> 3. 临时改 `main.py`：`W_F1, W_RESNET50 = 1.0, 0.0`（单模型口径，对齐 F1 单模型 0.9077 的可比基线）
+> 4. 本地 smoke test 通过后提交平台，记录 Plat F1 到 `experiments/experiment_database.md`
+> 5. 无论结果如何：恢复 `model_sample.pth` 原文件 + 恢复 `main.py` 权重参数
+
 **目标**：修正 "noise 都不行" 的错误结论
 
 **步骤**：

@@ -49,3 +49,20 @@
 2. harness = Claude Code（`.claude/` 存在）→ 项目护照必须用 `CLAUDE.md`（而非通用 `AGENTS.md`），遵循协议 §4 Harness Adapter「规范文件可插拔」原则——这是 v3.0 在真实项目跑出的关键修正。
 3. 项目是 Python ML → CI 五层从 npm 适配为 `ruff / mypy / pip-audit / pytest / agentic-review`，且测试层在无测试时优雅跳过，避免红 CI 干扰比赛仓库。
 4. 完成判据：11 文件就位 + 0 断链 + `docs/WORKFLOW.md` 引用协议 → 后续任意 Agent 接手自动继承「先过 Discovery + Router」。
+
+---
+
+# 追加选路 · 复盘任务（2026-08-26）
+
+## 选路参数
+- **Task Type**：documentation / retrospective analysis（对训练与总结过程做全生命周期复盘）
+- **Complexity / Risk**：新增 `research/retrospective.md` + 追加本文件 + 回写 `memory/MEMORY.md`；不触碰 ML 源码/权重；blast_radius=low；irreversibility=low → **risk_score: low**
+- **Selected Flow**：standard（精简版）
+- **Skipped 及理由**：grill-me（任务由用户显式给定："复盘训练和总结"）；G_human（低风险纯新增文档）；ADR / 多 Agent 编排（无架构决策）
+
+## 产出
+- `research/retrospective.md`：Part1 全生命周期 workflow（P-1~P8）· Part2 训练复盘 · Part3 沉淀复盘（含新发现的 5 个沉淀缺陷，如 `research_log.md` 断链）· Part4 改进清单 · Part5 行动项
+- 复盘关键发现回写 `memory/MEMORY.md`
+
+## Evaluation Loop
+- 选 standard 精简版合理；复盘暴露的沉淀断链问题验证了「沉淀收尾需链接自检闸门」，该条应回流后续项目 Step6 检查清单。

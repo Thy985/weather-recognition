@@ -1,0 +1,46 @@
+[analyze] model: D:\Projects\weather\天气识别\models\best_resnet50_weather.pth
+[analyze] device: cuda
+[data] root: D:\Projects\weather\天气识别\train\train
+[data] classes: ['cloudy', 'rainy', 'snowy', 'sunny']  →  class_to_idx: {'cloudy': 0, 'rainy': 1, 'snowy': 2, 'sunny': 3}
+[data] total=4999  train=4500  val=499
+
+[overall]  acc=0.8898  F1 macro=0.8649  N=499
+
+[per-class]
+  cloudy    P=0.8756  R=0.8841  F1=0.8798  sup=207
+  rainy     P=0.8372  R=0.8000  F1=0.8182  sup=45 [LOW]
+  snowy     P=0.8857  R=0.7949  F1=0.8378  sup=39 [LOW]
+  sunny     P=0.9151  R=0.9327  F1=0.9238  sup=208
+
+[confusion matrix]  rows=true, cols=pred
+true\pred    cloudy    rainy    snowy    sunny   total
+cloudy            183        6        3       15   207
+rainy               8       36        0        1   45
+snowy               5        1       31        2   39
+sunny              13        0        1      194   208
+
+[top misclassifications]  (true → pred)
+   15  (  7.2% of true cloudy)  →  sunny
+   13  (  6.2% of true sunny)  →  cloudy
+    8  ( 17.8% of true rainy)  →  cloudy
+    6  (  2.9% of true cloudy)  →  rainy
+    5  ( 12.8% of true snowy)  →  cloudy
+    3  (  1.4% of true cloudy)  →  snowy
+    2  (  5.1% of true snowy)  →  sunny
+    1  (  0.5% of true sunny)  →  snowy
+
+[confidence distribution]
+  correct:  mean=0.8539  median=0.8952  N=444
+  wrong:    mean=0.6601  median=0.6418  N=55
+  high-conf wrong (>0.8): 17 (30.9% of errors)
+
+[analysis]
+  balanced weight ratio (max/min): 5.43x
+
+[class support in val set]
+  cloudy     207  ( 41.5%)
+  rainy       45  (  9.0%)
+  snowy       39  (  7.8%)
+  sunny      208  ( 41.7%)
+
+============================================================

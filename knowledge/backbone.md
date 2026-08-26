@@ -44,4 +44,4 @@
 3. **拒绝用 ImageNet 弱模型** (RN18 69.8% 即使集成也无多样性)
 4. **未跑就先做 Local 评估,再 Plat 验证**
 
-详细档案: [negative_science/cases/rn18_replacement.md](../negative_science/cases/rn18_replacement.md)
+详细档案: [experiments/negative_results/rn18_replacement.md](../experiments/negative_results/rn18_replacement.md)

@@ -1,0 +1,13 @@
+[sample] src: D:\Projects\weather\天气识别\train\train\cloudy
+[sample] total cloudy images: 2184
+[sample] sampled (seed=42): 100
+[sample] output: D:\Projects\weather\天气识别\Cloudy Audit/
+
+[save] Cloudy Audit\samples.csv
+[save] Cloudy Audit\audit_results.csv  <-- 用户填写
+[save] Cloudy Audit\REVIEW.md
+[save] 100 images → Cloudy Audit\images/
+[save] Cloudy Audit\stats.py  <-- 审核完后跑
+
+[next] 请人工浏览 images/ 下 100 张图,把判断填到 audit_results.csv
+[next] 完成后跑: python "Cloudy Audit\stats.py"

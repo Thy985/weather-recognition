@@ -1,22 +1,4 @@
-# ResNet18 替换 ResNet50 实验 — 失败档案
+# ResNet18 替换 ResNet50 实验 — 失败档案（已迁移）
 
-## 为什么做
-F1+RN50 (0.7/0.3) 平台 0.9137。RN50 是 2026 早期 ABL0 配方产物，Local F1 仅 0.8910。
-期望：训练一个新的 ResNet18 (ImageNet pretrained, F1 配方) → 错误模式与 F1 更互补。
-
-## 实验设计
-- train_resnet18.py: F1 配方 (18 ep, lr=3e-4, EMA, label_smoothing)
-- Best F1: 0.9228 (ep 9), 比 RN50 旧 0.8910 高 +0.0318
-- ENS3: F1+RN18 (0.7/0.3) 替换 F1+RN50
-
-## 观察
-- **Platform F1: 0.8956** (vs 旧 ENS1 0.9137，下降 -0.0181)
-- 严重下降
-
-## 失败原因（推测）
-- 假设失败：**架构多样性 > 训练效果** 实际上是错的
-- ResNet18 的归纳偏置（浅层 + 简单残差）跟 ResNet50 差异不够大，反而是"低质量版本"
-- 旧的 RN50 训练虽 Local 弱，但与 F1 的错误模式已经"协同"过
-
-## 最终结论
-**回滚到 F1+RN50 0.7/0.3**。架构选择 > 单模型 Local F1。
+> ⚠️ 单一事实源已迁至 **[experiments/negative_results/rn18_replacement.md](../../experiments/negative_results/rn18_replacement.md)**。
+> 本文件仅为兼容旧链接的跳转桩（2026-08-26 档案去重，两版内容经 SHA256 校验完全一致；见 `research/retrospective.md` Part 5）。

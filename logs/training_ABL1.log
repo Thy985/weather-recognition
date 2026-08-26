@@ -1,0 +1,72 @@
+============================================================
+ 天气图像四分类训练
+ model=resnet50  pretrained=True
+ epochs: P1=10 + P2=20
+============================================================
+[device] cuda
+[device] GPU: NVIDIA GeForce RTX 4060 Laptop GPU
+[data] root: D:\Projects\weather\天气识别\train\train
+[data] classes: ['cloudy', 'rainy', 'snowy', 'sunny']  →  class_to_idx: {'cloudy': 0, 'rainy': 1, 'snowy': 2, 'sunny': 3}
+[data] total=4999  train=4500  val=499
+
+============================================================
+Phase 1: 冻结 Backbone (Phase 1)
+  lr=0.001  epochs=10
+============================================================
+  [scheduler] CosineAnnealingLR+Warmup: warmup=3/10 epochs, min_lr_ratio=0.01
+  Epoch  1/10  ( 145s)  loss=1.1653  acc=0.5333  val_loss=1.0600  val_acc=0.6172  val_f1=0.3323 * best
+  Epoch  2/10  (  84s)  loss=1.0433  acc=0.6253  val_loss=0.9362  val_acc=0.6754  val_f1=0.4193 * best
+  Epoch  3/10  (  86s)  loss=0.9620  acc=0.6749  val_loss=0.8556  val_acc=0.7595  val_f1=0.6239 * best
+  Epoch  4/10  (  87s)  loss=0.9321  acc=0.6889  val_loss=0.8196  val_acc=0.7876  val_f1=0.6578 * best
+  Epoch  5/10  (  85s)  loss=0.9216  acc=0.6947  val_loss=0.8098  val_acc=0.7655  val_f1=0.6359
+  Epoch  6/10  (  85s)  loss=0.9165  acc=0.6929  val_loss=0.7961  val_acc=0.7896  val_f1=0.6998 * best
+  Epoch  7/10  (  86s)  loss=0.9141  acc=0.6911  val_loss=0.7868  val_acc=0.7896  val_f1=0.6882
+  Epoch  8/10  (  86s)  loss=0.8959  acc=0.7111  val_loss=0.7738  val_acc=0.8016  val_f1=0.6928
+  Epoch  9/10  (  87s)  loss=0.8835  acc=0.7153  val_loss=0.7688  val_acc=0.8036  val_f1=0.7073 * best
+  Epoch 10/10  (  85s)  loss=0.8978  acc=0.7027  val_loss=0.7720  val_acc=0.8056  val_f1=0.7147 * best
+
+============================================================
+Phase 2: 微调整网 (Phase 2)
+  lr=0.0001  epochs=20
+============================================================
+  [scheduler] CosineAnnealingLR+Warmup: warmup=3/20 epochs, min_lr_ratio=0.01
+  Epoch  1/20  ( 105s)  loss=0.8343  acc=0.7444  val_loss=0.7144  val_acc=0.8277  val_f1=0.7642 * best
+  Epoch  2/20  ( 103s)  loss=0.7524  acc=0.7976  val_loss=0.6406  val_acc=0.8437  val_f1=0.7852 * best
+  Epoch  3/20  ( 103s)  loss=0.6924  acc=0.8320  val_loss=0.6057  val_acc=0.8697  val_f1=0.8204 * best
+  Epoch  4/20  ( 103s)  loss=0.6483  acc=0.8531  val_loss=0.6184  val_acc=0.8758  val_f1=0.8226 * best
+  Epoch  5/20  ( 103s)  loss=0.6214  acc=0.8696  val_loss=0.6042  val_acc=0.8737  val_f1=0.8453 * best
+  Epoch  6/20  ( 103s)  loss=0.5903  acc=0.8862  val_loss=0.5781  val_acc=0.8737  val_f1=0.8326
+  Epoch  7/20  ( 103s)  loss=0.5746  acc=0.8947  val_loss=0.5695  val_acc=0.8898  val_f1=0.8584 * best
+  Epoch  8/20  ( 103s)  loss=0.5429  acc=0.9131  val_loss=0.5632  val_acc=0.8978  val_f1=0.8748 * best
+  Epoch  9/20  ( 102s)  loss=0.5409  acc=0.9104  val_loss=0.5543  val_acc=0.9058  val_f1=0.8877 * best
+  Epoch 10/20  ( 104s)  loss=0.5180  acc=0.9202  val_loss=0.5503  val_acc=0.9078  val_f1=0.8908 * best
+  Epoch 11/20  ( 105s)  loss=0.5099  acc=0.9240  val_loss=0.5441  val_acc=0.9118  val_f1=0.8836
+  Epoch 12/20  ( 103s)  loss=0.4874  acc=0.9418  val_loss=0.5577  val_acc=0.9018  val_f1=0.8734
+  Epoch 13/20  ( 103s)  loss=0.4840  acc=0.9456  val_loss=0.5530  val_acc=0.8958  val_f1=0.8643
+  Epoch 14/20  ( 104s)  loss=0.4725  acc=0.9442  val_loss=0.5642  val_acc=0.8938  val_f1=0.8597
+  Epoch 15/20  ( 103s)  loss=0.4620  acc=0.9520  val_loss=0.5537  val_acc=0.9018  val_f1=0.8750
+  Epoch 16/20  ( 104s)  loss=0.4507  acc=0.9604  val_loss=0.5554  val_acc=0.9078  val_f1=0.8861
+  Epoch 17/20  ( 103s)  loss=0.4504  acc=0.9609  val_loss=0.5535  val_acc=0.9098  val_f1=0.8880
+  [early stop] F1 未提升 7 epochs,提前停止
+
+[final] F1 macro = 0.8908   best_val_f1 = 0.8908
+              precision    recall  f1-score   support
+
+      cloudy     0.8910    0.9082    0.8995       207
+       rainy     0.8810    0.8222    0.8506        45
+       snowy     0.9167    0.8462    0.8800        39
+       sunny     0.9286    0.9375    0.9330       208
+
+    accuracy                         0.9078       499
+   macro avg     0.9043    0.8785    0.8908       499
+weighted avg     0.9078    0.9078    0.9075       499
+
+
+[save] checkpoint → D:\Projects\weather\天气识别\models\best_resnet50_weather.pth
+[save] history    → D:\Projects\weather\天气识别\models\training_history.json
+[save] curves     → D:\Projects\weather\天气识别\models\training_curves.png
+[copy] best_resnet50_weather.pth → results/model_sample.pth
+
+============================================================
+ [done] best_val_f1=0.8908
+============================================================

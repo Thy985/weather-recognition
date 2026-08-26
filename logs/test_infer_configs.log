@@ -1,0 +1,48 @@
+[test] model: D:\Projects\weather\天气识别\models\best_resnet50_weather.pth
+[test] device: cuda
+[test] N val: 499
+[test] pre-decoding images (one-time)...
+[test] decoded 499 images in 6.2s
+
+[7-config ablation]
+  [0] F1=0.8910  acc=0.9138  time=3.3s  clean                       (baseline, matches training)
+  [1] F1=0.8868  acc=0.9178  time=10.5s  + Median 3x3
+  [2] F1=0.8813  acc=0.9038  time=3.7s  + Unsharp
+  [3] F1=0.8687  acc=0.9058  time=12.2s  + Median + Unsharp  (no TTA)
+  [4] F1=0.9017  acc=0.9198  time=3.2s  + TTA(hflip)
+  [5] F1=0.8807  acc=0.9098  time=11.2s  + Median + TTA  (no Unsharp)
+  [6] F1=0.8718  acc=0.9018  time=12.7s  + Median + Unsharp + TTA  (CURRENT main.py)
+
+[ranked by F1]
+  [4] F1=0.9017  ← best  + TTA(hflip)
+  [0] F1=0.8910  clean                       (baseline, matches training)
+  [1] F1=0.8868  + Median 3x3
+  [2] F1=0.8813  + Unsharp
+  [5] F1=0.8807  + Median + TTA  (no Unsharp)
+  [6] F1=0.8718  + Median + Unsharp + TTA  (CURRENT main.py)
+  [3] F1=0.8687  + Median + Unsharp  (no TTA)
+
+[vs baseline 0: F1=0.8910]
+  [1] -0.0042  (M)  + Median 3x3
+  [2] -0.0098  (U)  + Unsharp
+  [3] -0.0224  (M+U)  + Median + Unsharp  (no TTA)
+  [4] ++0.0106  (T)  + TTA(hflip)
+  [5] -0.0104  (M+T)  + Median + TTA  (no Unsharp)
+  [6] -0.0192  (M+U+T)  + Median + Unsharp + TTA  (CURRENT main.py)
+
+[vs current (config 6): F1=0.8718]
+  [0] ++0.0192  clean                       (baseline, matches training)
+  [1] ++0.0150  + Median 3x3
+  [2] ++0.0094  + Unsharp
+  [3] -0.0031  + Median + Unsharp  (no TTA)
+  [4] ++0.0298  + TTA(hflip)
+  [5] ++0.0088  + Median + TTA  (no Unsharp)
+
+[main effect ablation: 单变量边际效应]
+  median  : -0.0042  -0.0210
+  unsharp : -0.0098  -0.0088
+  tta     : +0.0106  -0.0061  +0.0031
+
+[recommendation]  本地 val 最优: 配置 4  F1=0.9017
+  当前 main.py (配置 6): F1=0.8718  Δ = +0.0298
+  改 main.py 用此配置 → 平台分数可能 0.8422 → 0.8422 + +0.0298 = 0.8720

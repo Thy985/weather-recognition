@@ -47,7 +47,7 @@ ensemble:
 | CLIP Oracle 5-model | ❌ 未部署 | open_clip 在平台不可用               |
 | 3-model (F1+RN50+ConvNeXt) | 未测 | 增加复杂度但 Plat 收益未验证 |
 
-详细档案: [negative_science/cases/rn18_replacement.md](../negative_science/cases/rn18_replacement.md), [negative_science/cases/weight_75_25.md](../negative_science/cases/weight_75_25.md)
+详细档案: [experiments/negative_results/rn18_replacement.md](../experiments/negative_results/rn18_replacement.md), [experiments/negative_results/weight_75_25.md](../experiments/negative_results/weight_75_25.md)
 
 ## 集成伙伴的 4 个必要条件
 

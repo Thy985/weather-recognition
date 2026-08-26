@@ -42,7 +42,7 @@
 | 开 5 种 Noise Composite   | Plat 严重下降 | ★★★★ |
 | 用噪声增强期望"鲁棒"      | 实际伤害真实分布 | ★★★★ |
 
-详细档案: [paper/sections/experiment.md § 4.2](../paper/sections/experiment.md), [negative_science/cases/noise_composite.md](../negative_science/cases/noise_composite.md)
+详细档案: [paper/sections/experiment.md § 4.2](../paper/sections/experiment.md), [experiments/negative_results/noise_composite.md](../experiments/negative_results/noise_composite.md)
 
 ## 何时该开噪声?
 

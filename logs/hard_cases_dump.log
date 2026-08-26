@@ -1,0 +1,17 @@
+[hard] model     : D:\Projects\weather\天气识别\models\best_resnet50_weather.pth
+[hard] threshold : conf > 0.8
+[hard] output    : D:\Projects\weather\天气识别\Hard Cases/
+
+[hard] val total: 499  errors: 43  hard cases: 8
+
+   sunny -> cloudy :   3  (avg conf 0.892)
+  cloudy -> sunny  :   3  (avg conf 0.837)
+   rainy -> cloudy :   1  (avg conf 0.929)
+  cloudy -> snowy  :   1  (avg conf 0.847)
+
+[save] Hard Cases\summary.md
+[save] 4 pair subfolders with review.md
+[save] 8 images copied
+
+[hint] 打开 'Hard Cases/summary.md' 查看全部 hard case 清单
+[hint] 进入每个子文件夹,在 review.md 中标记问题类型

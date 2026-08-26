@@ -1,0 +1,22 @@
+[tta] model: D:\Projects\weather\天气识别\models\best_resnet50_weather.pth
+[tta] device: cuda
+[tta] classes: ['cloudy', 'rainy', 'snowy', 'sunny'], N val: 499
+
+Running single-view baseline...
+  [1] single-view       F1 = 0.8910
+Running hflip TTA (2 views, logit avg)...
+  [2] +hflip (logit avg) F1 = 0.9017   Δ = +0.0106
+Running 2-view majority vote...
+  [3] 2-view vote       F1 = 0.3101   Δ = -0.5810
+
+[comparison]
+  baseline (single-view)    : 0.8910
+  + hflip (logit avg)      : 0.9017  (+0.0106)
+  + hflip (majority vote)  : 0.3101  (-0.5810)
+
+[flip impact on single-view vs hflip]
+  samples changed by flip: 9 / 499
+    wrong -> correct: 6
+    correct -> wrong: 3
+    wrong -> other wrong: 0
+  NET improvement: +3

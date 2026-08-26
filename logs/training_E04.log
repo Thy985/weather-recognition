@@ -1,0 +1,61 @@
+============================================================
+ 天气图像四分类训练
+ model=efficientnet_b0  pretrained=True
+ epochs: P1=0 + P2=18
+============================================================
+[device] cuda
+[device] GPU: NVIDIA GeForce RTX 4060 Laptop GPU
+[data] WeightedRandomSampler: 1/count weights, counts=[1977, 401, 364, 1758]
+[data] root: D:\Projects\weather\天气识别\train\train
+[data] classes: ['cloudy', 'rainy', 'snowy', 'sunny']  →  class_to_idx: {'cloudy': 0, 'rainy': 1, 'snowy': 2, 'sunny': 3}
+[data] total=4999  train=4500  val=499
+
+============================================================
+Phase 1: 冻结 Backbone (Phase 1)
+  lr=0.001  epochs=0
+============================================================
+
+============================================================
+Phase 2: 微调整网 (Phase 2)
+  lr=0.0003  epochs=18
+============================================================
+  Epoch  1/18  (  94s)  loss=0.9317  acc=0.6744  val_loss=0.6502  val_acc=0.8457  val_f1=0.8163 * best
+  Epoch  2/18  (  91s)  loss=0.6732  acc=0.8384  val_loss=0.6078  val_acc=0.8677  val_f1=0.8467 * best
+  Epoch  3/18  (  92s)  loss=0.6041  acc=0.8736  val_loss=0.5729  val_acc=0.8838  val_f1=0.8621 * best
+  Epoch  4/18  (  93s)  loss=0.5724  acc=0.8938  val_loss=0.5532  val_acc=0.9018  val_f1=0.8848 * best
+  Epoch  5/18  (  93s)  loss=0.5550  acc=0.8958  val_loss=0.5729  val_acc=0.8858  val_f1=0.8763
+  Epoch  6/18  (  93s)  loss=0.5258  acc=0.9173  val_loss=0.5909  val_acc=0.8858  val_f1=0.8640
+  Epoch  7/18  (  94s)  loss=0.5242  acc=0.9200  val_loss=0.5806  val_acc=0.8838  val_f1=0.8620
+  Epoch  8/18  (  93s)  loss=0.4974  acc=0.9336  val_loss=0.5586  val_acc=0.8978  val_f1=0.8806
+  Epoch  9/18  (  92s)  loss=0.4757  acc=0.9444  val_loss=0.5576  val_acc=0.9018  val_f1=0.8898 * best
+  Epoch 10/18  (  92s)  loss=0.4709  acc=0.9464  val_loss=0.5581  val_acc=0.8998  val_f1=0.8812
+  Epoch 11/18  (  92s)  loss=0.4665  acc=0.9478  val_loss=0.5518  val_acc=0.9018  val_f1=0.8915 * best
+  Epoch 12/18  (  91s)  loss=0.4647  acc=0.9524  val_loss=0.5548  val_acc=0.9038  val_f1=0.8919 * best
+  Epoch 13/18  (  92s)  loss=0.4626  acc=0.9553  val_loss=0.5498  val_acc=0.9038  val_f1=0.8833
+  Epoch 14/18  (  92s)  loss=0.4552  acc=0.9536  val_loss=0.5521  val_acc=0.9058  val_f1=0.8918
+  Epoch 15/18  (  92s)  loss=0.4543  acc=0.9571  val_loss=0.5598  val_acc=0.8978  val_f1=0.8866
+  Epoch 16/18  (  91s)  loss=0.4555  acc=0.9567  val_loss=0.5501  val_acc=0.9018  val_f1=0.8895
+  Epoch 17/18  (  92s)  loss=0.4408  acc=0.9644  val_loss=0.5552  val_acc=0.9118  val_f1=0.9009 * best
+  Epoch 18/18  (  90s)  loss=0.4490  acc=0.9576  val_loss=0.5563  val_acc=0.9018  val_f1=0.8911
+
+[final] F1 macro = 0.9009   best_val_f1 = 0.9009
+              precision    recall  f1-score   support
+
+      cloudy     0.9196    0.8841    0.9015       207
+       rainy     0.7959    0.8667    0.8298        45
+       snowy     0.9250    0.9487    0.9367        39
+       sunny     0.9289    0.9423    0.9356       208
+
+    accuracy                         0.9118       499
+   macro avg     0.8924    0.9104    0.9009       499
+weighted avg     0.9127    0.9118    0.9120       499
+
+
+[save] checkpoint → D:\Projects\weather\天气识别\models\best_efficientnet_b0_weather.pth
+[save] history    → D:\Projects\weather\天气识别\models\training_history.json
+[save] curves     → D:\Projects\weather\天气识别\models\training_curves.png
+[copy] best_efficientnet_b0_weather.pth → results/model_sample.pth
+
+============================================================
+ [done] best_val_f1=0.9009
+============================================================

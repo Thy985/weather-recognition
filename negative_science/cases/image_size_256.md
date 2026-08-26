@@ -1,21 +1,4 @@
-# IMAGE_SIZE=256 实验 — 失败档案
+# IMAGE_SIZE=256 实验 — 失败档案（已迁移）
 
-## 为什么做
-F1 (224) Local F1=0.9329，期望更大输入分辨率提升细粒度识别能力。
-
-## 实验设计
-- F2 训练: IMAGE_SIZE=256, 其他保持 F1 配方
-- 推理: IMAGE_SIZE=256, Resize(288)+CC(256)
-
-## 观察
-- **Local F1: 0.9366** (比 224 高 +0.0037)
-- **Platform F1: 0.8891** (比 224 低 -0.0186)
-- 完全反方向
-
-## 失败原因
-- 256 训练 → BN 层的 feature statistics 跟 224 不一样
-- 平台测试集可能是 224 分布（或类似），256 模型过拟合"大输入"模式
-- 也可能 Batch Size 不变时，256 让每个 batch 看到的信息更多 → 更"自信"地学到不存在的模式
-
-## 最终结论
-**回滚到 224**。这是 Local Plateau ≠ Platform Optimum 的最强证据。
+> ⚠️ 单一事实源已迁至 **[experiments/negative_results/image_size_256.md](../../experiments/negative_results/image_size_256.md)**。
+> 本文件仅为兼容旧链接的跳转桩（2026-08-26 档案去重，两版内容经 SHA256 校验完全一致；见 `research/retrospective.md` Part 5）。

@@ -21,7 +21,7 @@
 | WeightedRandomSampler | OFF | 5.43x 权重 → precision 暴跌       |
 | Class Weight | OFF      | LS=0.1 已足够,显式权重在不平衡时反而伤害 majority |
 
-详细档案: [negative_science/cases/mixup.md](../negative_science/cases/mixup.md), [negative_science/cases/weighted_random_sampler.md](../negative_science/cases/weighted_random_sampler.md)
+详细档案: [experiments/negative_results/mixup.md](../experiments/negative_results/mixup.md), [experiments/negative_results/weighted_random_sampler.md](../experiments/negative_results/weighted_random_sampler.md)
 
 ## 失败模式
 
