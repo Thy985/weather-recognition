@@ -26,3 +26,8 @@
 - 审计战果：抓到 ENS1 Local 双口径冲突（文档 0.9341 vs sweep 一手源 0.9301@0.7/0.3，成因 UNKNOWN 双披露）、E04 真实分数 0.9009（原记"失败"，且 best<末epoch 提示 checkpoint 或按 val_acc 选优）、ABL 编号双义（两个未入册 RN50 跑次 0.8908/0.8937）。同时确认 E03=0.9059 三源一致、混淆矩阵逐格一致——主体可信。
 - 制度要点：Plat 分数全部标 OBSERVED-EXTERNAL（无回执，勿当 FACT 引用）；机制解释一律 HYPOTHESIS；"合成噪声有害"禁用，正确命题是"噪声效果非单调、依赖增强分布与目标分布匹配"；error floor 只能写"强一致性误分类提示…"，不能断言数据问题。
 - 待人工：N4 平台提交（关闭 L1 悬案）；建议 git init 打通血缘最后一环（当前无 .git）。
+
+## 2026-08-26 · Freeze ②③：互补性量化 + 血缘锚定（含一次自纠错）
+- ②完成 `experiments/ensemble_complementarity.md`（纯派生、零训练）：F1×E03 错误相关 Yule Q=0.9560 [FACT]；分歧率排名 RN50=可部署对中最异质（0.0741）；伙伴价值排序与分歧率一致、与单模型精度相反；realized 平均只兑现 +1 样本而 Plat +0.0060。L3 线升级为有度量观察。数据债：F1×RN50 无逐样本预测，今后实验强制 dump results/preds_<EXP_ID>.json。
+- ③修正+锚定：**"无 git 仓库"是误报**（隐藏 .git 漏检，remote=Thy985/weather-recognition，先前仅 1 个初始提交 7f34dfb）。冻结快照已提交 `e6f5332`（51 files, tag freeze-2026-08-26），强制纳入 logs/ 与 models/ 的 json/log 一手源（<0.1MB）。历史实验仍无 commit 层血缘（早于 git 历史），向前已通。未推送远端（由项目所有者决定）。
+- 制度回响：同一工作日内出现两次未验证结论（research_log 断链判断是对的，但"无 .git"是错的）——台账的冲突披露条款同样适用于 Agent 自己的审计结论。
