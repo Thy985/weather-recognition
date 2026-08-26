@@ -1,7 +1,7 @@
 # Confusion Pattern Analysis (错误模式分析)
 
 > 数据来源：
-> - `error_analysis/summary.txt` (ResNet50 模型, 52 错误)
+> - `analysis/error_analysis/summary.txt` (ResNet50 模型, 52 错误)
 > - `results/f1_vs_e03_diff.json` (F1 模型的完整混淆矩阵)
 > - `Hard Cases/summary.md` (高置信错误 8 个)
 > - `results/oracle_ensemble_analysis.json` (5-model oracle ceiling)

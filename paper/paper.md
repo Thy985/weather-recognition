@@ -1,6 +1,9 @@
 # Weather Image Classification: From Local Baseline to Platform Champion
 ## A Methodology-Focused Case Study
 
+> **STATUS: Manuscript in preparation** — experimental study frozen; not submitted anywhere.
+> Writing plan: [`outline.md`](outline.md). All numbers must resolve to [`experiments/evidence_ledger.md`](../experiments/evidence_ledger.md).
+
 > 比赛项目技术报告 / 论文素材
 > 平台最佳 F1 macro: **0.9137**
 > 写作目标：方法论 + 实验洞察，而非"另一个 SOTA"

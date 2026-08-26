@@ -57,4 +57,4 @@ train/
 
 - `Cloudy Audit/` — 用户独立抽样审核,非训练必需
 - `Hard Cases/` — 错误分析副产物,非训练必需
-- `results/error_analysis/` — 中间产物
+- `analysis/error_analysis/` — 中间产物

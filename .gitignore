@@ -67,3 +67,14 @@ raw/
 *.zip
 *.tar.gz
 *.tar
+
+# ==== Agent-governance layer: kept LOCAL only, not part of the public research archive ====
+.agent/
+.claude/
+memory/
+CLAUDE.md
+CONTEXT.md
+docs/WORKFLOW.md
+docs/superpowers/
+Cloudy Audit/.uploads/
+results/preds_*.json.tmp

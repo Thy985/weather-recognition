@@ -1,4 +1,15 @@
-# IMAGE_SIZE=256 实验 — 失败档案
+# IMAGE_SIZE=256 (F2) — Negative Evidence Archive
+
+> **Negative Evidence Card**
+> - **Question**: Does higher input resolution improve fine-grained weather discrimination?
+> - **Hypothesis**: More pixels → more texture evidence → higher F1 on both Local and Platform.
+> - **Setup**: F2 run — IMAGE_SIZE=256 end-to-end, otherwise F1 recipe; inference Resize(288)+CenterCrop(256). Primary source: `models/train_F2_256.log` (best_val_f1=0.9366).
+> - **Result**: Local ↑ +0.0037 (0.9366), Platform ↓↓ −0.0186 (**0.8891**). Cleanest reversal in the project.
+> - **Why it looked promising**: monotone-resolution intuition + a genuine Local gain.
+> - **Why it failed**: [HYPOTHESIS] larger inputs amplify fit to the *training* distribution; BN statistics and learned patterns shift away from whatever the hidden set contains. Local's 499 samples could not warn us.
+> - **Evidence strength**: ★★★★★ (both numbers platform/single-source verified; strongest Local↑Plat↓ case)
+> - **What we learned**: 224 frozen thereafter; Local Plateau ≠ Platform Optimum became a named law in this repo.
+> - **Revisit?**: No for training resolution; inference-time multi-scale TTA remains open ([future_work F3](../../research/future_work.md)).
 
 ## 为什么做
 F1 (224) Local F1=0.9329，期望更大输入分辨率提升细粒度识别能力。
@@ -11,11 +22,6 @@ F1 (224) Local F1=0.9329，期望更大输入分辨率提升细粒度识别能�
 - **Local F1: 0.9366** (比 224 高 +0.0037)
 - **Platform F1: 0.8891** (比 224 低 -0.0186)
 - 完全反方向
-
-## 失败原因
-- 256 训练 → BN 层的 feature statistics 跟 224 不一样
-- 平台测试集可能是 224 分布（或类似），256 模型过拟合"大输入"模式
-- 也可能 Batch Size 不变时，256 让每个 batch 看到的信息更多 → 更"自信"地学到不存在的模式
 
 ## 最终结论
 **回滚到 224**。这是 Local Plateau ≠ Platform Optimum 的最强证据。

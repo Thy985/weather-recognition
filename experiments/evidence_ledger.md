@@ -113,4 +113,4 @@
 - 方法级方向/星级：`experiments/evidence_map.md`
 - 认知变化叙事：`research_log.md`
 - 研究主线地图：`research/research_map.md`
-- 派生量化分析（互补性 Q / 分歧率）：`experiments/ensemble_complementarity.md`（源 = A13/A14 所引 json + weight_sweep.log）
+- 派生量化分析（互补性 Q / 分歧率）：`analysis/ensemble/ensemble_complementarity.md`（源 = A13/A14 所引 json + weight_sweep.log）

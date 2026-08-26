@@ -15,6 +15,30 @@
 
 ---
 
+## 0. High-Value Conclusions (三态总览 · 访客入口)
+
+> 只收结论，不收方法明细；每条链接到下方分区或 ledger 行。标签定义见 [`evidence_ledger.md`](evidence_ledger.md) §0。
+
+### ✅ Confirmed (platform-verified 或多源 FACT)
+- Noise OFF 提升平台表现（0.9077，唯一上平台的噪声配置）——限界：不外推为"噪声通常有害" [§3 / ledger A1,B2]
+- 256px 损害平台泛化（Local↑ / Plat↓ 反转）[§5 / ledger A10,B3]
+- ResNet50 为 EffNet 提供有效互补（集成 +0.0060）[§6 / ledger A12,B4]
+- **Local 最优 ≠ Platform 最优**（权重 0.70 Local 更低但 Plat 更高）[§7 / ledger C1,B4-B5]
+- 经验误差下界存在：5 模型 oracle 后仍有 8/499 一致错误 [ledger A14]
+
+### ⚠️ Conditional (方向成立但证据受限)
+- Full FT > two-stage —— 仅 Local 单次对比 [conclusions v2]
+- Gaussian-only 增强 —— Local 最高但平台未验证（待提交）
+- EMA/TTA/LS 稳定为正 —— 区间估算，无独立消融源
+- 集成互补机制 = 错误去相关需要系统性差异 —— Q=0.956 已测，机制归因仍属 HYPOTHESIS
+
+### ❌ Rejected
+- Mixup / CutMix（反常 train-val gap）· WeightedRandomSampler / class-weight（precision 崩）
+- CosineWarm LR · 推理期 MedianFilter+Sharpen（−0.03 F1）· RN18 入集成（−0.0121）
+- CLIP 直接部署路线（依赖缺失一票否决）
+
+---
+
 ## 1. 模型架构
 
 | 方法 / 配置                  | 方向 | 证据等级 | 备注                                |

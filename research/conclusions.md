@@ -29,7 +29,7 @@
 
 ✓ **[OBSERVED→INFERENCE] 集成互补性来自系统性差异，不是伙伴单模型精度**
 RN50(旧配方, Local 0.8910) 入集成 Plat +0.0060；RN18(新配方, Local 0.9228) 入集成 Plat -0.0121。
-**已量化（2026-08-26）**：同配方变体 F1×E03 错误相关 Yule Q=0.9560；分歧率排名中 RN50 是可部署对里最异质的伙伴——伙伴价值排序与分歧率一致、与单模型精度相反（`experiments/ensemble_complementarity.md`）。
+**已量化（2026-08-26）**：同配方变体 F1×E03 错误相关 Yule Q=0.9560；分歧率排名中 RN50 是可部署对里最异质的伙伴——伙伴价值排序与分歧率一致、与单模型精度相反（`analysis/ensemble/ensemble_complementarity.md`）。
 边界：仅两种伙伴、同一主模型；"架构+配方双差异才互补"是 HYPOTHESIS 级机制解释。
 （"单模型 F1 ≠ Ensemble contribution"可独立成立。）
 

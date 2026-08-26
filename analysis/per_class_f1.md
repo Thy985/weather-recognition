@@ -3,7 +3,7 @@
 > 数据来源：
 > - `results/f1_vs_e03_diff.json` (F1 模型的完整 per-class 指标)
 > - `results/oracle_ensemble_analysis.json` (oracle per-class breakdown)
-> - `error_analysis/summary.txt` (ResNet50 错误模式, 跨验证)
+> - `analysis/error_analysis/summary.txt` (ResNet50 错误模式, 跨验证)
 >
 > **Macro F1 平台冠军: 0.9137** (F1+RN50 ensemble)
 

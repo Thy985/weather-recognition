@@ -1,81 +1,29 @@
-# Scripts
+# Scripts Index
 
-本目录存放项目的**工具/分析/实验脚本**。每个脚本通过文件头部的 sys.path 注入访问根目录的核心模块（`config.py`, `dataset.py`, `model.py`, `train.py`, `main.py`）。
+> All scripts auto-inject repo root **and** `src/` into `sys.path` — run from anywhere:
+> `python scripts/<area>/<script>.py`. Recipes/configs: [`configs/`](../configs/) · guide: [`docs/experiment_guide.md`](../docs/experiment_guide.md).
 
-## 运行方式
+## training/
+- `train_resnet18.py` — RN18 baseline trainer (ensemble-partner candidate; see ENS3 case)
 
-```bash
-# 从项目根目录运行
-python scripts/<script_name>.py [args...]
-```
+## clip/ *(negative-evidence provenance: platform lacks open_clip)*
+- `clip_zeroshot.py` / `clip_linear_probe.py` / `clip_full_ft.py` / `clip_save_model.py`
 
-或在 `scripts/` 内运行：
+## noise/
+- `run_noise_ablation.py` — N1–N5 corruption ablation → `results/noise_ablation_results.json`
+- `test_noise.py` — robustness under corruptions
 
-```bash
-cd scripts
-python <script_name>.py [args...]
-```
+## ensemble/
+- `weight_sweep.py` — blend-weight sweep (source of the disclosed 0.9301-vs-0.9341 conflict)
+- `oracle_ensemble.py` — oracle ceiling, agreement matrix, per-model stats
+- `tta_offline.py` — offline TTA logit blending
 
-两种方式等价（sys.path hack 基于脚本文件位置，与 CWD 无关）。
+## evaluation/
+- `eval_tta.py` — Local macro-F1 with h-flip TTA
+- `bench_inference.py` / `test_infer_configs.py` — latency & inference-config A/B
+- `smoke_test.py` / `inspect_pth.py` — pipeline sanity / checkpoint inspection
 
-## sys.path 注入机制
-
-每个脚本头部都有如下 3 行（紧跟 docstring 之后）：
-
-```python
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-```
-
-`Path(__file__).resolve().parent.parent` 从脚本位置回溯两级，得到项目根目录。
-根目录被加入 `sys.path[0]` 后，`import config` / `from model import create_model`
-等语句能解析到根目录的同名模块。
-
-## 脚本索引
-
-### 训练
-- `train_resnet18.py` — ResNet18 基线训练
-
-### 推理与基准
-- `eval_tta.py` — 带 TTA 的模型评估
-- `tta_offline.py` — 离线 TTA 增强结果生成
-- `bench_inference.py` — 推理速度/显存基准
-- `test_infer_configs.py` — 不同推理配置对比
-- `inspect_pth.py` — 检查 .pth 权重文件内容
-- `test_noise.py` — 噪声鲁棒性测试
-
-### CLIP 系列实验
-- `clip_zeroshot.py` — CLIP zero-shot 分类
-- `clip_linear_probe.py` — CLIP 线性探针
-- `clip_full_ft.py` — CLIP 全参数微调
-- `clip_save_model.py` — 保存 CLIP 微调后的权重
-
-### 错误分析
-- `analyze_errors.py` — 错误样本统计分析
-- `analyze_f1_vs_e03.py` — F1 与 epsilon03 关系分析
-- `analyze_r1_layer_delta.py` — R1 层间 delta 分析
-- `dump_errors.py` — 导出错误样本到本地
-- `dump_hard_cases.py` — 导出难例到本地
-- `oracle_ensemble.py` — Oracle Ensemble 实验
-
-### 实验自动化
-- `run_noise_ablation.py` — 噪声消融实验
-- `weight_sweep.py` — 权重扫描
-- `sample_audit.py` — 单样本审计工具
-
-### 测试与冒烟
-- `smoke_test.py` — 端到端冒烟测试（会 import main）
-
-## 添加新脚本
-
-新脚本请放在本目录，并在 docstring 之后立即添加 sys.path 注入 3 行：
-
-```python
-"""脚本说明 docstring"""
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-# 其余 imports ...
-```
+## analysis/
+- `analyze_errors.py`, `dump_errors.py`, `dump_hard_cases.py`, `sample_audit.py` — error mining
+- `analyze_f1_vs_e03.py` — per-sample recipe diff (fed `results/f1_vs_e03_diff.json`)
+- `analyze_r1_layer_delta.py` — layer-wise delta probe

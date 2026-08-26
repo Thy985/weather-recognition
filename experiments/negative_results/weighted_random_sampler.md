@@ -1,4 +1,15 @@
-# WeightedRandomSampler 实验 — 失败档案
+# WeightedRandomSampler — Negative Evidence Archive
+
+> **Negative Evidence Card**
+> - **Question**: Should batch class balance be forced when classes are imbalanced 5.43:1?
+> - **Hypothesis**: Rebalancing batches lifts minority-class recall and macro-F1.
+> - **Setup**: sampler weights = 1/class_count, rest = F1 recipe. Follow-up variant: balanced class weights (same 5.43× ratio).
+> - **Result**: Local F1 dropped; **rainy precision collapsed** (oversampled model over-predicts rainy). Class-weight variant reproduced the failure.
+> - **Why it looked promising**: textbook prescription for imbalance.
+> - **Why it failed**: error analysis showed minorities were *not* recall-limited — errors concentrated in sunny↔cloudy boundaries; forcing balance destroyed majority precision to buy recall nobody needed.
+> - **Evidence strength**: ★★★ (two independent mechanisms, same failure mode)
+> - **What we learned**: diagnose the confusion structure before rebalancing; imbalance ≠ automatically harmful.
+> - **Revisit?**: No.
 
 ## 为什么做
 rainy 类样本数量远多于 sunny（比例约 5.43:1），期望通过 sampler 让每 batch 类比例均衡。
@@ -16,5 +27,5 @@ rainy 类样本数量远多于 sunny（比例约 5.43:1），期望通过 sample
 - 平台测试集分布未知，过采样 rainy 可能与平台分布错位
 
 ## 最终结论
-**关闭 WRS**。改用 Class Weight（更可控）测试，但 Class Weight balanced 同样破坏 precision → 一并关闭。
+**关闭 WRS**。Class Weight balanced 同样破坏 precision → 一并关闭。
 最终依赖 loss 自然收敛 + Noise OFF 配方。

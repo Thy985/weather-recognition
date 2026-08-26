@@ -66,7 +66,7 @@ Mixup → CosineWarm → WRS → MedianFilter(强负) → 256(Local正/Plat负) 
 
 **命题**：单模型性能 ≠ 集成贡献 [OBSERVED→INFERENCE，**已量化**（2026-08-26）]。
 
-量化结果（派生分析见 `experiments/ensemble_complementarity.md`）：
+量化结果（派生分析见 `analysis/ensemble/ensemble_complementarity.md`）：
 - 同配方变体 F1×E03 的错误相关 **Yule's Q = 0.9560** [FACT]——同族模型几乎"一起错"，平均化只净赚 1 个样本（464→465）；
 - 分歧率排名中 **RN50 是可部署模型里最异质的伙伴**（0.0741，仅次于不可部署的 CLIP 系）[FACT]；
 - 伙伴价值排序与分歧率排序一致、与单模型精度排序相反 [FACT]；RN18 低多样性归因仍为 [HYPOTHESIS]（其 agreement 未存档）；
@@ -102,7 +102,7 @@ Candidate Selection = Individual Accuracy × Prediction Diversity × Error Compl
 
 ## 7. 论文化前的最小剩余动作
 
-1. ~~用现有 json 显式计算集成互补性指标~~ ✅ 已完成（2026-08-26）→ `experiments/ensemble_complementarity.md`，L3 升级为有度量观察；
+1. ~~用现有 json 显式计算集成互补性指标~~ ✅ 已完成（2026-08-26）→ `analysis/ensemble/ensemble_complementarity.md`，L3 升级为有度量观察；
 2. N4 平台提交（人工，30 min）→ 关闭 L1 最大悬案；
 3. ~~git init + 初始提交~~ ✅ 已完成（2026-08-26）——实际发现仓库已存在（初始提交 7f34dfb），本轮补交冻结快照 `e6f5332` 并打 tag `freeze-2026-08-26`；血缘锚点与 D2 修正确认录 evidence_ledger §D2；
 4. paper 各节数字逐一对表 ledger（尤其 §4.4 集成表的 Local 口径）；

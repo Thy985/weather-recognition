@@ -14,6 +14,30 @@
 
 ---
 
+## Master Table (headline view · Local-only 与 Platform-validated 显式分离)
+
+> 访客向摘要表；分区明细表仍为全量记录。`—` = 未上平台。星级定义见 [`evidence_map.md`](evidence_map.md)。
+
+| ID | Model | Change | Local F1 | Platform F1 | Evidence | Status |
+| -- | ----- | ------ | -------: | ----------: | -------- | ------ |
+| E01 | ResNet50 | baseline (ABL0 recipe) | 0.9017 | 0.8907 | ★★ | Baseline |
+| E02 | EffNet-B0 | two-stage FT | 0.9004 | — | ★★ | Local-only |
+| E03 | EffNet-B0 | Full FT | 0.9059³ | — | ★★ | Local-only |
+| **F1** | **EffNet-B0** | **Noise OFF + EMA + LS** | **0.9329** | **0.9077** | **★★★★★** | **Best single** |
+| N4 | EffNet-B0 | gaussian-noise variant | 0.9350 | *pending* | ★★ | Open case |
+| F2 | EffNet-B0 | 256px input | 0.9366 ⚠️ | 0.8891 ❌ | ★★★★★ | Rejected |
+| CLIP* | ViT-B/16 | FT / LP / zero-shot | 0.93+ | ❌ undeployable | ★★★ | Rejected (deployment gate) |
+| ENS2 | F1+RN50 | weights 0.75/0.25 | 0.9341² | 0.9126 | ★★★★ | Rejected |
+| ENS3 | F1+RN18 | partner swap | 0.9341² | 0.8956 ❌ | ★★ | Rejected |
+| **ENS1** | **F1+RN50** | **0.7/0.3 blend** | 0.9301–0.9341¹² | **🏆 0.9137** | **★★★★★** | **FINAL** |
+
+¹ ENS1 Local 存在两个口径（sweep 实测 0.9301 vs 文档沿袭 0.9341），冲突披露于 ledger §C1。
+² plateau 值取自 sweep w≥0.75 区段。
+³ 三源一致（log+2×JSON），见 ledger §A7。
+\* CLIP：LP=0.9296 有源；FT=0.9321 为未经溯源的记忆值（校准处置表 #6）。
+
+---
+
 ## A. 基线与单模型消融
 
 | ID    | 日期       | 模型       | 改动                   |  Recipe   | Local F1    | Platform F1 | Δ (Plat) | 结论       |

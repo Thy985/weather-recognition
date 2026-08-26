@@ -1,4 +1,15 @@
-# Mixup 实验 — 失败档案
+# Mixup / CutMix — Negative Evidence Archive
+
+> **Negative Evidence Card**
+> - **Question**: Does sample-interpolation augmentation improve generalization on a small, imbalanced 4-class set?
+> - **Hypothesis**: Mixing images+labels acts as a regularizer and lifts macro-F1.
+> - **Setup**: F1 recipe otherwise unchanged; alpha ∈ {0.2, 0.5, 1.0}; mix prob 0.5 with CutMix switching.
+> - **Result**: Training completed (best_val_f1 = 0.9009, log: `logs/training_E04.log`) but showed the paradoxical **val_acc > train_acc ≈ 0.08** signal; recipe rejected.
+> - **Why it looked promising**: near-universal regularization prior in the literature.
+> - **Why it failed**: interpolated samples leave the data manifold; the train/val gap inversion is a metric artifact that makes attribution impossible. Not a training crash — a rejection on signal quality (see ledger §C2: checkpoint-selection metric may itself be suspect).
+> - **Evidence strength**: ★★★ (single run + anomalous signature)
+> - **What we learned**: paradoxical Local behavior is a *stop signal*, stronger than a positive delta.
+> - **Revisit?**: Conditional — only after checkpoint-selection is fixed and per-sample prediction dumps exist.
 
 ## 为什么做
 训练集 ~4993 张，4 类不均衡（rainy 偏多），期望 Mixup 通过样本插值提升泛化。
@@ -12,7 +23,6 @@
 ## 观察
 - 训练 loss 下降正常
 - **val_acc 比 train_acc 高 0.08** —— 反常
-- 推测 Mixup 让训练样本"变难"，但验证集是真实分布，所以 train/val gap 颠倒
 
 ## 失败原因（推测）
 - 验证指标 = Macro F1，但 train metric = 普通 loss
